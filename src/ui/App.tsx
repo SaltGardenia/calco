@@ -13,6 +13,7 @@ import { AmpDrawing } from './AmpDrawing';
 import { Curve } from './Curve';
 import { Knob } from './Knob';
 import { Wave } from './Wave';
+import { Shortcuts } from './Shortcuts';
 
 const REPO = 'https://github.com/leofdezzz/calco';
 const INK = '#20286f';
@@ -596,16 +597,7 @@ function Dock() {
           )}
         </div>
       )}
-      <details class="shortcuts">
-        <summary>{t('shortcuts')}</summary>
-        <ul>
-          <li><kbd>Space</kbd>{t('shortcutsPlay')}</li>
-          {s.stage.value === 'traced' && <li><kbd>X</kbd>{t('shortcutsHear')}</li>}
-          <li><kbd>← → ↑ ↓</kbd>{t('shortcutsKnob')}</li>
-          <li><kbd>PgUp PgDn</kbd>{t('shortcutsKnobBig')}</li>
-          <li><kbd>Home End</kbd>{t('shortcutsKnobEnds')}</li>
-        </ul>
-      </details>
+      <Shortcuts />
     </aside>
   );
 }
