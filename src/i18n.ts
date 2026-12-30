@@ -21,7 +21,7 @@ const text = {
   searchGo: ['Search', 'Buscar'],
   searching: ['Searching', 'Buscando'],
   nothing: ['No song by that name. Check the spelling, or try only the title.', 'No hay ninguna canción con ese nombre. Revisa cómo está escrito o prueba solo con el título.'],
-  errSearch: ['The search did not answer. Try again in a few seconds.', 'El buscador no ha respondido. Prueba otra vez en unos segundos.'],
+  errSearch: ['Could not search for songs. Check your connection, or open an audio file.', 'No se han podido buscar canciones. Revisa la conexión o abre un archivo de audio.'],
   back: ['Back to the results', 'Volver a los resultados'],
   step1: ['Open it on YouTube and start it at a part where the guitar is clear.', 'Ábrela en YouTube y ponla en una parte donde la guitarra se oiga clara.'],
   step2: ['Come back here and let Calco listen. Pick that tab and leave "share audio" on.', 'Vuelve aquí y deja que Calco escuche. Elige esa pestaña con «compartir audio» activado.'],

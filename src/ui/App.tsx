@@ -212,7 +212,7 @@ function Finder() {
       <form onSubmit={search} role="search">
         <label for="song-search">{t('search')}</label>
         <div class="search-row">
-          <input id="song-search" type="search" autocomplete="off" placeholder={t('searchHint')} value={text.value} onInput={(e) => (text.value = e.currentTarget.value)} />
+          <input id="song-search" type="search" autocomplete="off" placeholder={t('searchHint')} value={text.value} onInput={(e) => { text.value = e.currentTarget.value; if (state.value === 'failed') state.value = 'idle'; }} />
           <button class="main">{t('searchGo')}</button>
         </div>
       </form>
