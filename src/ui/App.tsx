@@ -40,7 +40,8 @@ export function App() {
     const key = (e: KeyboardEvent) => {
       const shared = s.stage.value === 'shared';
       if ((!shared && s.stage.value !== 'traced') || e.ctrlKey || e.metaKey || e.altKey) return;
-      if ((e.target as HTMLElement).closest('button, select, input, a, dialog')) return;
+      // `summary` too: Space toggles the shortcuts panel and must not also start playback.
+      if ((e.target as HTMLElement).closest('button, select, input, a, dialog, summary')) return;
       if (e.key === ' ') {
         e.preventDefault();
         s.togglePlay();
@@ -575,6 +576,16 @@ function Dock() {
           )}
         </div>
       )}
+      <details class="shortcuts">
+        <summary>{t('shortcuts')}</summary>
+        <ul>
+          <li><kbd>Space</kbd>{t('shortcutsPlay')}</li>
+          {s.stage.value === 'traced' && <li><kbd>X</kbd>{t('shortcutsHear')}</li>}
+          <li><kbd>← → ↑ ↓</kbd>{t('shortcutsKnob')}</li>
+          <li><kbd>PgUp PgDn</kbd>{t('shortcutsKnobBig')}</li>
+          <li><kbd>Home End</kbd>{t('shortcutsKnobEnds')}</li>
+        </ul>
+      </details>
     </aside>
   );
 }
