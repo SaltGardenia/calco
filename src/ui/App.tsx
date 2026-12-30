@@ -64,6 +64,20 @@ export function App() {
   const playable = stage === 'traced' || stage === 'shared';
   return (
     <div class={`desk is-${stage}${over.value ? ' is-over' : ''}`}>
+      {playable && (
+        // The dock is fixed to the bottom of the window, so it comes after every sheet in tab order.
+        // This jumps to it without changing the hash, which the app uses to open sounds.
+        <a
+          class="skip"
+          href="#player"
+          onClick={(e) => {
+            e.preventDefault();
+            document.getElementById('player')?.focus();
+          }}
+        >
+          {t('skipToPlayer')}
+        </a>
+      )}
       <header>
         <a class="wordmark" href="./">Calco</a>
         <nav>
@@ -530,7 +544,7 @@ function Dock() {
   }, [live]);
   return (
     <aside class={`dock dock-${side}`} aria-label={t('playing')}>
-      <button class="play" onClick={s.togglePlay} aria-label={t(s.playing.value ? 'stop' : 'play')}>
+      <button id="player" class="play" onClick={s.togglePlay} aria-label={t(s.playing.value ? 'stop' : 'play')}>
         <svg viewBox="0 0 24 24" aria-hidden="true">{s.playing.value ? <rect x="5" y="5" width="14" height="14" /> : <path d="M6 3.5L20.5 12L6 20.5Z" />}</svg>
       </button>
       {s.stage.value === 'traced' && <div class="switch" role="group">

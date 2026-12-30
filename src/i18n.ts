@@ -108,6 +108,7 @@ const text = {
   model: ['Capture', 'Captura'],
   play: ['Play', 'Reproducir'], stop: ['Stop', 'Parar'],
   playing: ['Playing', 'Tocando'],
+  skipToPlayer: ['Skip to the player', 'Saltar al reproductor'],
   shortcuts: ['Shortcuts', 'Atajos'],
   shortcutsPlay: ['Play or stop', 'Reproducir o parar'],
   shortcutsHear: ['The record or your rig', 'El disco o tu equipo'],

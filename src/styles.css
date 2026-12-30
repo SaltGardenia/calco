@@ -166,6 +166,10 @@ progress:indeterminate::-moz-progress-bar { background: transparent; }
 .t3k-tone img { height: 44px; border-radius: 4px; }
 .t3k-tone .t3k-mark { height: 18px; border-radius: 0; }
 
+/* Off-screen until tabbed to, so mouse users never see it */
+.skip { position: fixed; z-index: 7; top: 10px; left: 12px; transform: translateY(-300%); background: var(--carbon); color: var(--white); padding: 9px 14px; border-radius: 6px; text-decoration: none; }
+.skip:focus { transform: none; }
+
 /* Dock: takes the colour of the copy you are hearing */
 .dock { position: fixed; z-index: 5; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(1080px, calc(100vw - 24px)); display: flex; align-items: center; gap: 18px; padding: 12px; border: 3px solid var(--carbon); outline: 3px solid var(--white); border-radius: 8px; transition: background-color 0.15s; }
 .dock-record { background: var(--yellow); }
